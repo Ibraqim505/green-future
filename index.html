@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зелёная энергетика будущего</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <span class="logo-leaf">🌿</span>
+      <span>GreenFuture</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#page1" class="nav-link active" data-page="1">Введение</a></li>
+      <li><a href="#page2" class="nav-link" data-page="2">Виды</a></li>
+      <li><a href="#page3" class="nav-link" data-page="3">Данные</a></li>
+      <li><a href="#page4" class="nav-link" data-page="4">Будущее</a></li>
+    </ul>
+    <button class="nav-burger" id="burger">☰</button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#page1" class="mob-link">Введение</a>
+    <a href="#page2" class="mob-link">Виды</a>
+    <a href="#page3" class="mob-link">Данные</a>
+    <a href="#page4" class="mob-link">Будущее</a>
+  </div>
+
+  <!-- PAGE TRANSITION OVERLAY -->
+  <div id="pageOverlay"></div>
+
+  <!-- PARTICLES -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ==================== PAGE 1 ==================== -->
+  <section id="page1" class="page active">
+    <div class="fog-layer fog1"></div>
+    <div class="fog-layer fog2"></div>
+    <div class="rays"></div>
+
+    <div class="hero-container">
+      <div class="hero-left">
+        <div class="hero-badge reveal">
+          <span class="pulse-dot"></span>
+          IPCC · Климатическая миссия 2050
+        </div>
+        <h1 class="hero-title reveal">
+          Зелёная<br/>
+          <span class="gradient-text">Энергетика</span><br/>
+          Будущего
+        </h1>
+        <p class="hero-sub reveal">
+          Человечество стоит на пороге величайшей энергетической 
+          революции. Возобновляемые источники энергии — это не просто 
+          тренд, а единственный путь к устойчивому будущему планеты.
+        </p>
+        <div class="hero-stats reveal">
+          <div class="stat">
+            <span class="stat-num" data-target="29">0</span><span>%</span>
+            <span class="stat-label">мировая доля ВИЭ</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-target="3000">0</span><span>+</span>
+            <span class="stat-label">ГВт установлено</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-num" data-target="2050">0</span>
+            <span class="stat-label">цель нетто-ноль</span>
+          </div>
+        </div>
+        <button class="btn-primary reveal" onclick="navigateTo('page2')">
+          Исследовать
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+      <div class="hero-right">
+        <div class="tree-glow-ring"></div>
+        <canvas id="treeCanvas"></canvas>
+        <div class="tree-energy-orbs">
+          <div class="orb orb1"></div>
+          <div class="orb orb2"></div>
+          <div class="orb orb3"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav-btn-wrap">
+      <button class="page-nav-btn" onclick="navigateTo('page2')">
+        <span class="pnb-shimmer"></span>
+        <span class="pnb-text">Виды энергетики</span>
+        <span class="pnb-arrow">→</span>
+      </button>
+    </div>
+
+    <!-- INTRO CARDS -->
+    <div class="intro-cards">
+      <div class="glass-card reveal-up">
+        <div class="card-icon">🌍</div>
+        <h3>Климатический кризис</h3>
+        <p>Глобальная температура уже поднялась на +1.1°C с доиндустриального периода. IPCC предупреждает: осталось менее 10 лет для решительных действий.</p>
+      </div>
+      <div class="glass-card reveal-up" style="--delay: 0.1s">
+        <div class="card-icon">⚡</div>
+        <h3>Энергетический переход</h3>
+        <p>Энергетика производит 73% глобальных выбросов CO₂. Переход на ВИЭ — ключевой шаг к углеродной нейтральности к 2050 году.</p>
+      </div>
+      <div class="glass-card reveal-up" style="--delay: 0.2s">
+        <div class="card-icon">📈</div>
+        <h3>Быстрый рост</h3>
+        <p>Стоимость солнечной энергии упала на 90% за 10 лет. ВИЭ теперь дешевле ископаемого топлива в большинстве стран мира.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2 ==================== -->
+  <section id="page2" class="page">
+    <div class="fog-layer fog1" style="opacity:0.3"></div>
+    <div class="page-header">
+      <div class="section-tag reveal">Виды возобновляемой энергии</div>
+      <h2 class="section-title reveal">Источники <span class="gradient-text">чистой энергии</span></h2>
+      <p class="section-sub reveal">Природа предлагает нам неисчерпаемые источники силы</p>
+    </div>
+
+    <div class="energy-grid">
+
+      <!-- Solar -->
+      <div class="energy-card solar reveal-up">
+        <div class="energy-card-bg"></div>
+        <div class="energy-icon-wrap">
+          <div class="energy-icon">☀️</div>
+        </div>
+        <h3>Солнечная энергетика</h3>
+        <p class="energy-desc">Фотоэлектрические панели преобразуют солнечный свет в электричество с КПД до 23%. Солнце обеспечивает Землю в 10 000 раз больше энергии, чем человечество потребляет.</p>
+        <div class="energy-tags">
+          <span class="tag">🔋 КПД до 23%</span>
+          <span class="tag">📉 -90% стоимость</span>
+          <span class="tag">♻️ 25 лет службы</span>
+        </div>
+        <div class="energy-pros">
+          <h4>Преимущества</h4>
+          <ul>
+            <li>Нулевые выбросы в эксплуатации</li>
+            <li>Масштабируемость от дома до ГВт</li>
+            <li>Самый быстрорастущий сектор</li>
+          </ul>
+        </div>
+        <div class="energy-future">
+          <span class="future-badge">Прогноз 2050: 8 500 ГВт</span>
+        </div>
+      </div>
+
+      <!-- Wind -->
+      <div class="energy-card wind reveal-up" style="--delay: 0.1s">
+        <div class="energy-card-bg"></div>
+        <div class="energy-icon-wrap">
+          <div class="energy-icon">🌬️</div>
+        </div>
+        <h3>Ветровая энергетика</h3>
+        <p class="energy-desc">Современные турбины высотой до 260 м вырабатывают до 15 МВт. Морские ветряные фермы открывают доступ к постоянным и мощным ветровым потокам.</p>
+        <div class="energy-tags">
+          <span class="tag">🌊 Офшорные фермы</span>
+          <span class="tag">⚡ до 15 МВт/турбина</span>
+          <span class="tag">🌍 3 700 ГВт в 2023</span>
+        </div>
+        <div class="energy-pros">
+          <h4>Преимущества</h4>
+          <ul>
+            <li>Низкая стоимость на кВт·ч</li>
+            <li>Минимальное использование земли</li>
+            <li>Круглосуточная генерация</li>
+          </ul>
+        </div>
+        <div class="energy-future">
+          <span class="future-badge">Прогноз 2050: 7 000 ГВт</span>
+        </div>
+      </div>
+
+      <!-- Hydro -->
+      <div class="energy-card hydro reveal-up" style="--delay: 0.2s">
+        <div class="energy-card-bg"></div>
+        <div class="energy-icon-wrap">
+          <div class="energy-icon">💧</div>
+        </div>
+        <h3>Гидроэнергетика</h3>
+        <p class="energy-desc">Крупнейший источник возобновляемой энергии в мире. ГЭС обеспечивают 16% мирового производства электроэнергии и служат стабилизатором электросетей.</p>
+        <div class="energy-tags">
+          <span class="tag">⚡ 16% мировых нужд</span>
+          <span class="tag">🏗️ 100+ лет службы</span>
+          <span class="tag">🌊 1 400 ГВт суммарно</span>
+        </div>
+        <div class="energy-pros">
+          <h4>Преимущества</h4>
+          <ul>
+            <li>Высокая надёжность и управляемость</li>
+            <li>Функция накопителя (ГАЭС)</li>
+            <li>Многолетний срок эксплуатации</li>
+          </ul>
+        </div>
+        <div class="energy-future">
+          <span class="future-badge">+ малая гидро: 1 700 ГВт</span>
+        </div>
+      </div>
+
+      <!-- Hydrogen -->
+      <div class="energy-card hydrogen reveal-up" style="--delay: 0.3s">
+        <div class="energy-card-bg"></div>
+        <div class="energy-icon-wrap">
+          <div class="energy-icon">⚗️</div>
+        </div>
+        <h3>Водородная энергетика</h3>
+        <p class="energy-desc">Зелёный водород, производимый электролизом с использованием ВИЭ, станет «топливом будущего» для тяжёлой промышленности, авиации и судоходства.</p>
+        <div class="energy-tags">
+          <span class="tag">🔬 Электролиз воды</span>
+          <span class="tag">🚢 Для тяжёлой индустрии</span>
+          <span class="tag">📊 $6 трлн рынок 2050</span>
+        </div>
+        <div class="energy-pros">
+          <h4>Преимущества</h4>
+          <ul>
+            <li>Долгосрочное хранение энергии</li>
+            <li>Декарбонизация сложных секторов</li>
+            <li>Нулевые выбросы при сгорании</li>
+          </ul>
+        </div>
+        <div class="energy-future">
+          <span class="future-badge">Рост: $300 млрд к 2030</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="page-nav-row">
+      <button class="page-nav-btn page-nav-btn--back" onclick="navigateTo('page1')">
+        <span class="pnb-shimmer"></span>
+        <span class="pnb-arrow">←</span>
+        <span class="pnb-text">Назад: Введение</span>
+      </button>
+      <button class="page-nav-btn" onclick="navigateTo('page3')">
+        <span class="pnb-shimmer"></span>
+        <span class="pnb-text">Данные и графики</span>
+        <span class="pnb-arrow">→</span>
+      </button>
+    </div>
+  </section>
+  <section id="page3" class="page">
+    <div class="fog-layer fog2" style="opacity:0.2"></div>
+    <div class="page-header">
+      <div class="section-tag reveal">Аналитика и данные</div>
+      <h2 class="section-title reveal">Глобальная <span class="gradient-text">энергетика в цифрах</span></h2>
+      <p class="section-sub reveal">Визуализация ключевых показателей мировой энергетики</p>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card glass-card reveal-up">
+        <div class="chart-header">
+          <h3>🌐 Структура мировой энергетики 2024</h3>
+          <span class="chart-badge">Доля в %</span>
+        </div>
+        <canvas id="pieChart"></canvas>
+        <p class="chart-note">Данные: IEA World Energy Outlook 2024</p>
+      </div>
+
+      <div class="chart-card glass-card reveal-up" style="--delay: 0.15s">
+        <div class="chart-header">
+          <h3>☀️ Рост солнечной энергетики (ГВт)</h3>
+          <span class="chart-badge">2010 – 2025</span>
+        </div>
+        <canvas id="lineChart"></canvas>
+        <p class="chart-note">Источник: IRENA Global Renewable Capacity Statistics</p>
+      </div>
+
+      <div class="chart-card glass-card reveal-up" style="--delay: 0.3s">
+        <div class="chart-header">
+          <h3>🌫️ Выбросы CO₂ (ГтCO₂) по годам</h3>
+          <span class="chart-badge">Мировые данные</span>
+        </div>
+        <canvas id="barChart"></canvas>
+        <p class="chart-note">Источник: Global Carbon Project 2024</p>
+      </div>
+    </div>
+
+    <div class="data-highlights reveal-up">
+      <div class="highlight-item">
+        <div class="h-num">+35%</div>
+        <div class="h-text">рост мощностей ВИЭ за 2023 год</div>
+      </div>
+      <div class="highlight-item">
+        <div class="h-num">$1.7T</div>
+        <div class="h-text">инвестиций в чистую энергию в 2023</div>
+      </div>
+      <div class="highlight-item">
+        <div class="h-num">-90%</div>
+        <div class="h-text">падение стоимости солнечных панелей</div>
+      </div>
+      <div class="highlight-item">
+        <div class="h-num">140</div>
+        <div class="h-text">стран с планами по углеродной нейтральности</div>
+      </div>
+    </div>
+
+    <div class="page-nav-row">
+      <button class="page-nav-btn page-nav-btn--back" onclick="navigateTo('page2')">
+        <span class="pnb-shimmer"></span>
+        <span class="pnb-arrow">←</span>
+        <span class="pnb-text">Назад: Виды</span>
+      </button>
+      <button class="page-nav-btn" onclick="navigateTo('page4')">
+        <span class="pnb-shimmer"></span>
+        <span class="pnb-text">Будущее энергетики</span>
+        <span class="pnb-arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4 ==================== -->
+  <section id="page4" class="page">
+    <div class="fog-layer fog1" style="opacity:0.35"></div>
+    <div class="rays" style="opacity:0.4"></div>
+
+    <div class="page-header">
+      <div class="section-tag reveal">Горизонт 2050</div>
+      <h2 class="section-title reveal">Энергетика <span class="gradient-text">нового мира</span></h2>
+      <p class="section-sub reveal">Как будет выглядеть энергосистема через 25 лет</p>
+    </div>
+
+    <div class="future-timeline">
+      <div class="timeline-item reveal-up">
+        <div class="tl-icon">🔋</div>
+        <div class="tl-year">2030</div>
+        <div class="tl-content">
+          <h3>Накопители энергии</h3>
+          <p>Мировой рынок аккумуляторов достигнет 400 ГВт·ч. Твердотельные батареи заменят литий-ионные технологии. Стоимость хранения упадёт ниже $50/кВт·ч.</p>
+          <div class="tl-tags">
+            <span>Твердотельные батареи</span>
+            <span>Flow batteries</span>
+            <span>Тепловые накопители</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-up" style="--delay: 0.1s">
+        <div class="tl-icon">🕸️</div>
+        <div class="tl-year">2035</div>
+        <div class="tl-content">
+          <h3>Умные энергосети</h3>
+          <p>AI-управляемые смарт-гриды соединят миллионы распределённых источников энергии. Каждый дом станет микроэлектростанцией, обменивающейся энергией с соседями в реальном времени.</p>
+          <div class="tl-tags">
+            <span>AI-диспетчеризация</span>
+            <span>Peer-to-peer торговля</span>
+            <span>Virtual Power Plants</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-up" style="--delay: 0.2s">
+        <div class="tl-icon">🚗</div>
+        <div class="tl-year">2040</div>
+        <div class="tl-content">
+          <h3>Электромобили и V2G</h3>
+          <p>К 2040 году 60% автопарка составят EV. Технология Vehicle-to-Grid (V2G) превратит миллиарды автомобилей в распределённые накопители энергии для стабилизации сетей.</p>
+          <div class="tl-tags">
+            <span>Vehicle-to-Grid</span>
+            <span>Беспроводная зарядка</span>
+            <span>Автономные EV</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-up" style="--delay: 0.3s">
+        <div class="tl-icon">🌿</div>
+        <div class="tl-year">2050</div>
+        <div class="tl-content">
+          <h3>Нетто-нулевой мир</h3>
+          <p>ВИЭ обеспечат 90% мирового производства электроэнергии. Зелёный водород декарбонизирует тяжёлую промышленность. Прямой захват CO₂ из воздуха компенсирует остаточные выбросы.</p>
+          <div class="tl-tags">
+            <span>90% ВИЭ в энергобалансе</span>
+            <span>Carbon Capture</span>
+            <span>Нетто-ноль достигнут</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TREE GROWTH ANIMATION -->
+    <div class="tree-growth-section reveal-up">
+      <h3>Символ роста — дерево будущего</h3>
+      <div class="growth-tree-container">
+        <canvas id="growthCanvas" width="300" height="300"></canvas>
+        <button class="btn-grow" id="growBtn">Вырастить дерево 🌱</button>
+      </div>
+    </div>
+
+    <!-- CONCLUSION -->
+    <div class="conclusion reveal-up">
+      <div class="conclusion-inner">
+        <h2>Каждое действие имеет значение</h2>
+        <p>
+          Переход к зелёной энергетике — это не только технологическая революция, но и моральный выбор каждого из нас. 
+          Установка солнечных панелей, покупка зелёной электроэнергии, поддержка соответствующей политики — 
+          вместе мы можем построить мир, где процветание человечества не противоречит здоровью планеты.
+        </p>
+        <div class="conclusion-btns">
+          <button class="btn-primary" onclick="navigateTo('page1')">На главную 🌿</button>
+          <button class="btn-secondary">Узнать больше →</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-leaf">🌿</span>
+        <span>GreenFuture</span>
+      </div>
+      <p class="footer-text">
+        Данные: IEA, IRENA, IPCC, Global Carbon Project · 2024<br/>
+        Создано для образовательных целей
+      </p>
+      <div class="footer-links">
+        <a href="#page1">Введение</a>
+        <a href="#page2">Виды</a>
+        <a href="#page3">Данные</a>
+        <a href="#page4">Будущее</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
